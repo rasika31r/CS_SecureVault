@@ -1,13 +1,13 @@
-SecureVault – Secure File Encryption and Decryption System
+**SecureVault – Secure File Encryption and Decryption System**
 
-Project Overview
+**Project Overview**
 
 SecureVault is a web-based application developed using Python and Flask to protect sensitive files through password-based encryption and secure decryption.
 
 It uses AES-256-GCM encryption and Scrypt-based key derivation to provide file confidentiality and integrity protection.
 
 
-Features
+**Features**
 
 File Upload
 
@@ -26,7 +26,7 @@ Operation History using SQLite
 File Information
 
 
-Technology Stack
+**Technology Stack**
 
 Python 3
 
