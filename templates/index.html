@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | SecureVault{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">DATA PROTECTION TOOL</p>
+    <h1>Protect your files.<br><span>Keep your data private.</span></h1>
+    <p class="hero-copy">Encrypt sensitive files before storing or sharing them. Decrypt them whenever you need access with the correct passphrase.</p>
+    <div class="hero-pills"><span>✓ AES-256-GCM</span><span>✓ Password-based key</span><span>✓ Integrity verification</span></div>
+  </div>
+  <div class="hero-shield" aria-hidden="true">⬡<span>✓</span></div>
+</section>
+
+<section class="notice">
+  <strong>Important:</strong> SecureVault does not store your password or encryption key. If you lose your passphrase, your encrypted file cannot be recovered. Keep a secure backup.
+</section>
+
+<section class="workspace">
+  <article class="panel">
+    <div class="panel-heading">
+      <div class="icon-box green">↗</div>
+      <div><h2>Encrypt a file</h2><p>Turn a normal file into a protected .svault file.</p></div>
+    </div>
+    <form action="{{ url_for('encrypt_route') }}" method="POST" enctype="multipart/form-data" class="vault-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="dropzone" for="encrypt-file">
+        <span class="upload-icon">⇧</span>
+        <strong>Choose a file to encrypt</strong>
+        <span class="muted" id="encrypt-file-name">Browse from your computer · Max 10 MB</span>
+      </label>
+      <input class="file-input" type="file" id="encrypt-file" name="file" required>
+      <label for="encrypt-password">Encryption passphrase</label>
+      <div class="password-wrap"><input id="encrypt-password" name="password" type="password" minlength="12" maxlength="256" placeholder="At least 12 characters" required><button type="button" class="toggle" data-toggle="encrypt-password">Show</button></div>
+      <label for="confirm-password">Confirm passphrase</label>
+      <input id="confirm-password" name="confirm_password" type="password" minlength="12" maxlength="256" placeholder="Re-enter passphrase" required>
+      <p class="hint">Use a long, unique passphrase. A sentence of several unrelated words is easier to remember.</p>
+      <button class="button primary" type="submit">Encrypt &amp; Download <span>→</span></button>
+    </form>
+  </article>
+
+  <article class="panel">
+    <div class="panel-heading">
+      <div class="icon-box blue">↙</div>
+      <div><h2>Decrypt a file</h2><p>Restore a file from a SecureVault .svault file.</p></div>
+    </div>
+    <form action="{{ url_for('decrypt_route') }}" method="POST" enctype="multipart/form-data" class="vault-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="dropzone blue-zone" for="decrypt-file">
+        <span class="upload-icon">⇧</span>
+        <strong>Choose a .svault file</strong>
+        <span class="muted" id="decrypt-file-name">Select a previously encrypted file</span>
+      </label>
+      <input class="file-input" type="file" id="decrypt-file" name="file" required>
+      <label for="decrypt-password">Decryption passphrase</label>
+      <div class="password-wrap"><input id="decrypt-password" name="password" type="password" maxlength="256" placeholder="Enter the original passphrase" required><button type="button" class="toggle" data-toggle="decrypt-password">Show</button></div>
+      <div class="decrypt-info"><span>ⓘ</span> The passphrase must match the one used during encryption. Modified files will fail authentication.</div>
+      <button class="button secondary" type="submit">Decrypt &amp; Download <span>→</span></button>
+    </form>
+  </article>
+</section>
+
+<section class="bottom-grid">
+  <div class="mini-panel"><span class="mini-icon">▣</span><div><strong>10 MB</strong><small>Maximum file size</small></div></div>
+  <div class="mini-panel"><span class="mini-icon">◈</span><div><strong>AES-256-GCM</strong><small>Authenticated encryption</small></div></div>
+  <div class="mini-panel"><span class="mini-icon">⌁</span><div><strong>Scrypt</strong><small>Password-based key derivation</small></div></div>
+</section>
+{% endblock %}

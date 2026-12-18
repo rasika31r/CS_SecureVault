@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Operation History | SecureVault{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">ACTIVITY</p><h1>Operation history</h1><p>Recent encryption and decryption activity on this application.</p></section>
+<div class="panel table-panel">
+  {% if records %}
+  <div class="table-scroll"><table>
+    <thead><tr><th>ID</th><th>Operation</th><th>File size</th><th>Status</th><th>Date (UTC)</th></tr></thead>
+    <tbody>{% for row in records %}
+      <tr><td>#{{ row.id }}</td><td>{{ row.operation }}</td><td>{{ "%.2f"|format(row.file_size / 1024) }} KB</td><td><span class="status {{ row.status|lower }}">{{ row.status }}</span></td><td>{{ row.created_at }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}
+  <div class="empty"><div>▤</div><h3>No activity yet</h3><p>Your completed operations will appear here.</p></div>
+  {% endif %}
+  <p class="hint">For privacy, this history does not contain filenames, passwords, encryption keys or file contents.</p>
+</div>
+{% endblock %}

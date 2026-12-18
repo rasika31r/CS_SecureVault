@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Security | SecureVault{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">HOW IT WORKS</p><h1>Security design</h1><p>Understand the protection used by SecureVault.</p></section>
+<div class="security-grid">
+  <article class="panel"><div class="icon-box green">◆</div><h2>AES-256-GCM</h2><p>Authenticated encryption protects file contents and detects modifications. The authentication tag is verified during decryption.</p></article>
+  <article class="panel"><div class="icon-box blue">⌁</div><h2>Scrypt</h2><p>Scrypt derives a 256-bit key from the user's passphrase and a fresh random salt. The salt is stored in the encrypted file, not the database.</p></article>
+  <article class="panel"><div class="icon-box purple">◉</div><h2>Random nonce and salt</h2><p>A new random salt and nonce are generated for every encryption operation. They are required to decrypt the file later.</p></article>
+  <article class="panel"><div class="icon-box orange">▣</div><h2>Minimal history</h2><p>The database stores only operation type, file size, status and timestamp. It does not store passwords, keys or file contents.</p></article>
+</div>
+<div class="notice"><strong>Limitations:</strong> This is an educational project, not a certified enterprise file security product. Run it locally or deploy only after a security review, HTTPS configuration, secret management, rate limiting and operational hardening.</div>
+{% endblock %}
